@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitrahul Ulfa - Aesthetic Portfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* 1. VARIABEL TEMA CEWE AESTHETIC SOFT PASTEL */
+        :root {
+            --bg-main: #fdfbfb; /* Putih hangat/krem sangat muda */
+            --bg-secondary: #fff5f8; /* Pink pastel sangat pudar */
+            --bg-card: #c99aba; /* Putih bersih untuk kartu */
+            --primary: #d18096; /* Dusty Rose Pink Estetik */
+            --text-main: #4a3f42; /* Cokelat keabuan gelap lebih lembut dari hitam */
+            --text-muted: #8c7b80; /* Taupe/Abu-abu kecokelatan kalem */
+            --border-color: #f2d8df; /* Garis tepi pink lembut */
+            --shadow-soft: 0 8px 25px rgba(209, 128, 150, 0.1); /* Bayangan estetik */
+            --gradient-primary: linear-gradient(135deg, #d18096, #f5d0d6);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 2. RESET GLOBAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        /* Default background untuk slide 1 */
+        background: linear-gradient(135deg, #c8abc8 0%, #ffffff 100%);
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        color: var(--text-main);
+        line-height: 1.7;
+        overflow-x: hidden;
+        transition: background 0.8s ease-in-out; /* Transisi halus saat ganti background */
+    }
+
+    /* Overlay agar teks tetap terbaca saat background berubah jadi foto */
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2); /* Overlay tipis */
+        z-index: -2;
+        display: none; /* Hanya muncul di slide 2+ */
+    }
+
+    body.with-photo::after {
+        display: block;
+    }
+
+        /* 3. NAVBAR GLASSMORPHISM TERUPLOAD */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active-nav {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-btn:hover::after, .nav-btn.active-nav::after {
+            width: 100%;
+        }
+
+        /* 4. LAYOUT SECTION SISTEM SLIDETAB */
+        .content-wrapper {
+            margin-top: 90px;
+            min-height: calc(100vh - 120px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        section {
+            display: none;
+            width: 100%;
+            max-width: 1100px;
+            padding: 50px 30px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar Estetik */
+        section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        section::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        section::-webkit-scrollbar-thumb {
+            background: #e6c5ce;
+            border-radius: 10px;
+        }
+
+        section::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--text-main);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 4px;
+        }
+
+        /* 5. TOMBOL NAVIGASI */
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(209, 128, 150, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(209, 128, 150, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* 6. HERO SECTION BERANDA */
+        #sec-0 {
+            text-align: center;
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            padding: 8px;
+            background: var(--gradient-primary);
+            margin: 0 auto 30px;
+            box-shadow: var(--shadow-soft), 0 0 0 4px rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .profile-img-container:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffffff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-name {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* 7. TENTANG SAYA */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--glass-bg);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .bio-text {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .info-list li {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-list i {
+            color: var(--primary);
+            width: 30px;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .info-list .bold {
+            font-weight: 600;
+            color: var(--text-main);
+            min-width: 120px;
+            display: inline-block;
+        }
+
+        .map-box {
+            width: 100%;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        .map-box:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        /* 8. PENDIDIKAN TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--border-color));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        .timeline-item {
+            padding: 15px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: #ffffff;
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 4px var(--bg-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.right::after {
+            left: -10px;
+        }
+
+        .timeline-item:hover::after {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 8px rgba(209, 128, 150, 0.3);
+        }
+
+        .timeline-content {
+            padding: 30px;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .edu-year {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: var(--bg-secondary);
+            padding: 6px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(209, 128, 150, 0.2);
+        }
+
+        .edu-school {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .edu-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .school-map-wrapper {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .school-map-wrapper:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-2px);
+        }
+
+        /* 9. KEAHLIAN SKILLS BAR ANIMASI */
+        .skills-container {
+            background: var(--glass-bg);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .skill-box {
+            margin-bottom: 30px;
+        }
+
+        .skill-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .skill-level {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            width: 0;
+            transition: width 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-level::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* 10. KARYA PROJECT CARDS GRID */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            text-align: left;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px) rotateX(5deg);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(209, 128, 150, 0.2);
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            background: var(--bg-secondary);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-icon {
+            transform: rotate(360deg) scale(1.1);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* 11. KONTAK FOOTER */
+        .contact-wrapper {
+            background: var(--glass-bg);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 1.4rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-8px) rotate(10deg);
+            box-shadow: 0 10px 25px rgba(209, 128, 150, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--glass-bg);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        /* TAMBAHAN FITUR: PARTICLE BACKGROUND */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 12. RESPONSIVITAS */
+        @media (max-width: 768px) {
+            .nav-container {
+                gap: 12px;
+                padding: 10px;
+            }
+
+            .nav-btn {
+                font-size: 13px;
+            }
+
+            .content-wrapper {
+                margin-top: 110px;
+                padding: 10px;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            .hero-name {
+                font-size: 2.8rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px 25px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item.left,
+            .timeline-item.right {
+                left: 0 !important;
+                text-align: left !important;
+            }
+
+            .timeline-item::after,
+            .timeline-item.right::after {
+                left: 23px !important;
+            }
+
+            .action-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .social-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .profile-img-container {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <nav class="nav-container">
+            <button onclick="goToSection(0)" class="nav-btn active-nav"><i class="fas fa-home"></i> Beranda</button>
+            <button onclick="goToSection(1)" class="nav-btn"><i class="fas fa-user"></i> Tentang</button>
+            <button onclick="goToSection(2)" class="nav-btn"><i class="fas fa-graduation-cap"></i> Pendidikan</button>
+            <button onclick="goToSection(3)" class="nav-btn"><i class="fas fa-chart-line"></i> Keahlian</button>
+            <button onclick="goToSection(4)" class="nav-btn"><i class="fas fa-project-diagram"></i> Karya</button>
+            <button onclick="goToSection(5)" class="nav-btn"><i class="fas fa-envelope"></i> Kontak</button>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <!-- SECTION 0: BERANDA -->
+        <section id="sec-0" class="active-section" data-aos="fade-up">
+            <div class="profile-img-container">
+                <img src="https://i.pinimg.com/736x/7c/e2/4a/7ce24a6c0f3a6c88e12a0b856e67315c.jpg"" alt="Fitrahul Ulfa" class="profile-img">
+            </div>
+            <h1 class="hero-name">Fitrahul Ulfa</h1>
+            <p class="hero-subtitle">Universitas Jabal Ghafur</p>
+            <div class="action-btns">
+                <button class="btn" onclick="nextSection()">Lihat Profil</button>
+            </div>
+        </section>
+
+        <!-- SECTION 1: TENTANG SAYA -->
+        <section id="sec-1" data-aos="fade-up">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-grid">
+                <div>
+                    <p class="bio-text">Saya adalah mahasiswa S1 Teknik Komputer di Universitas Jabal Ghafur yang mengintegrasikan logika pemrograman dengan estetika desain. Di luar dunia digital, saya memiliki sisi kreatif yang kuat dalam bidang tata busana (menjahit & mendesain), yang membantu mengasah ketelitian saya dalam bekerja. Selain itu, saya memiliki jiwa kewirausahaan aktif sebagai pemilik usaha warung kopi (warkop) di kampung, yang menunjukkan kemampuan saya dalam manajemen praktis dan interaksi sosial di masyarakat.</p>
+                    <ul class="info-list">
+                        <li><i class="fas fa-user"></i> <span class="bold">Nama</span> <span>Fitrahul Ulfa</span></li>
+                        <li><i class="fas fa-id-card"></i> <span class="bold">NPM</span> <span>24105111131</span></li>
+                        <li><i class="fas fa-calendar"></i> <span class="bold">Tgl Lahir</span> <span>Pidie, 21 Juli 2006</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span class="bold">Alamat</span> <span>Busu Peureulak, Mutiara, Pidie</span></li>
+                    </ul>
+                </div>
+                <div class="map-box">
+                    <iframe src="https://maps.google.com/maps?q=Busu+Peureulak,Mutiara,Pidie,Aceh&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-outline" onclick="prevSection()">Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Selanjutnya</button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PENDIDIKAN -->
+        <section id="sec-2" data-aos="fade-up">
+            <h2 class="section-title">Riwayat Pendidikan</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="edu-year">2024 - Sekarang</span>
+                        <h3 class="edu-school">Universitas Jabal Ghafur</h3>
+                        <p class="edu-desc">Menempuh pendidikan S1 Teknik Komputer. Berfokus pada pengembangan perangkat lunak, web development, dan pemecahan masalah algoritma digital.</p>
+                        <div class="school-map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Universitas+Jabal+Ghafur,Gle+Gapui,Pidie&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="edu-year">2021 - 2024</span>
+                        <h3 class="edu-school">SMKS 1 SAKTI</h3>
+                        <p class="edu-desc">Fokus pada keterampilan teknis dan praktis, mengasah kreativitas dalam desain, pola, dan penciptaan karya.</p>
+                        <div class="school-map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=SMKN+1+Sakti,Pidie,Aceh&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="edu-year">2018 - 2021</span>
+                        <h3 class="edu-school">SMPN 1 SAKTI</h3>
+                        <p class="edu-desc">Masa pendidikan menengah pertama tempat saya mulai menemukan minat awal terhadap dunia teknologi.</p>
+                        <div class="school-map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=SMPN+1+Sakti,Pidie&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="edu-year">2012 - 2018</span>
+                        <h3 class="edu-school">SD MNS PEUREULAK</h3>
+                        <p class="edu-desc">Tempat membangun fondasi karakter, disiplin, dan rasa ingin tahu yang tinggi.</p>
+                        <div class="school-map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=MNS+Peureulak,Pidie&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-outline" onclick="prevSection()">Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Selanjutnya</button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KEAHLIAN -->
+        <section id="sec-3" data-aos="fade-up">
+            <h2 class="section-title">Keahlian Saya</h2>
+            <div class="skills-container">
+                <div class="skill-box">
+                    <div class="skill-name"><span>HTML / CSS</span> <span>90%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-level" data-width="90%"></div>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name"><span>JavaScript</span> <span>80%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-level" data-width="80%"></div>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name"><span>UI/UX Design</span> <span>85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-level" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name"><span>Web Dev (PHP/MySQL)</span> <span>75%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-level" data-width="75%"></div>
+                    </div>
+                </div>
+                <div class="skill-box" style="margin-top: 40px;">
+                    <div class="skill-name" style="color: var(--primary);"><i class="fas fa-cut"></i> Fashion Crafting / Tailoring <span>85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-level" data-width="85%" style="background: linear-gradient(90deg, #f0d8df, #b5657a);"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-outline" onclick="prevSection()">Sebelumnya</button>
+                <button class="btn" onclick="nextSection()">Selanjutnya</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KARYA PROJECT -->
+<section id="sec-4" data-aos="fade-up">
+    <h2 class="section-title">Karya Project</h2>
+    
+    <div class="project-grid">
+        <!-- Proyek Web 1 -->
+        <div class="project-card">
+            <div class="project-icon"><i class="fas fa-globe-asia"></i></div>
+            <h3 class="project-title">Bumi Hikaya</h3>
+            <p class="project-desc">Perpustakaan sinematik digital interaktif. Dilengkapi fitur pemetaan, audio narasi, dan kuis wawasan interaktif.</p>
+            <a href="https://fitrahululfa21072006-cpu.github.io/MENGENAL-MEMORI-" target="_blank" class="btn" style="padding: 10px 25px; font-size: 0.95rem;">Buka Website</a>
+        </div>
+
+        <!-- Proyek Web 2 -->
+        <div class="project-card">
+            <div class="project-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h3 class="project-title">Fitsa Butik</h3>
+            <p class="project-desc">Platform E-Commerce responsif dengan sistem penghitungan keranjang belanja otomatis dan integrasi antarmuka modern.</p>
+            <a href="https://fitrahululfa21072006-cpu.github.io/Fitsaaa-Butik-" target="_blank" class="btn" style="padding: 10px 25px; font-size: 0.95rem;">Buka Website</a>
+        </div>
+
+        <!-- BARU: HASIL JAHITAN (Fashion Gallery) -->
+        <div class="project-card" style="grid-column: 1 / -1;"> 
+            <div class="project-icon"><i class="fas fa-cut"></i></div>
+            <h3 class="project-title">Koleksi Jahitan Saya dan Karya Sampingan Saya</h3>
+            <p class="project-desc">Beberapa hasil karya desain dan jahitan busana yang saya kerjakan secara manual.</p>
+            
+            <div style="display: flex; gap: 15px; overflow-x: auto; padding: 10px; border-radius: 15px;">
+                <!-- GANTI URL DI BAWAH INI DENGAN FOTO HASIL JAHITAN ANDA -->
+                <img src="https://i.pinimg.com/736x/c2/f7/8c/c2f78c7248edfb6bd3b31e49b8b16f10.jpg" alt="Hasil Jahitan 1" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/08/6a/1d/086a1d68105d9900d6e8cfb27ba6b146.jpg" alt="Hasil Jahitan 2" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/d1/20/56/d1205665051564975be2dd9e0f4a9967.jpg" alt="Hasil Jahitan 1" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/62/41/a5/6241a59fde440bcefd2dafc7cfbbfb48.jpg" alt="Hasil Jahitan 2" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/22/1b/d8/221bd87996d7c4e7dfd180a2c5f2f9d2.jpg" alt="Hasil Jahitan 3" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/17/b6/95/17b695ebef2ee9c0b03df30acbeb4daa.jpg" alt="Hasil Jahitan 3" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/ab/a2/26/aba226e5c9fbfa72661fb2b9de55cbe0.jpg" alt="Hasil Jahitan 1" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/48/7e/2e/487e2edefdf35a4687c0f9729154deac.jpg" alt="Hasil Jahitan 2" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/38/00/af/3800af804cf1e17b7a63eccb3ce5ba17.jpg" alt="Hasil Jahitan 3" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+                <img src="https://i.pinimg.com/736x/06/5b/f4/065bf4fc27be822b5213fee92d73b625.jpg" alt="Hasil Jahitan 3" style="width: 200px; height: 250px; object-fit: cover; border-radius: 15px; border: 2px solid var(--border-color);">
+            
+            </div>
+        </div>
+    </div>
+
+    <div class="action-btns">
+        <button class="btn btn-outline" onclick="prevSection()">Sebelumnya</button>
+        <button class="btn" onclick="nextSection()">Selanjutnya</button>
+    </div>
+</section>
+
+        <!-- SECTION 5: KONTAK -->
+        <section id="sec-5" data-aos="fade-up">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-wrapper">
+                <p class="bio-text" style="font-size: 1.15rem; color: var(--text-main); text-align: center;">
+                    Mari berdiskusi tentang proyek web, ide pengembangan IT, atau kolaborasi kreatif lainnya!
+                </p>
+                <div class="social-links">
+                    <a href="mailto:fitrahululfa21072006@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/6282299384745" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/vtraaaaaulfaaaaaaaa?igsh=MWY4c2Y3NGh6bmJqNA%3D%3D&utm_source=qr" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@fitrahululfaaaaa" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-outline" onclick="prevSection()">Sebelumnya</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026  Didesain dengan presisi dan estetika by Fitrahul Ulfa. <i class="fas fa-heart" style="color: var(--primary);"></i></p>
+    </footer>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+  
+</style>
+
+<script>
+    let currentIndex = 0;
+    const totalSections = 6;
+    
+    // URL foto Anda
+    const myPhotoUrl = "https://i.pinimg.com/736x/ea/27/69/ea276934c24606cb47a1089e4b4a8f1d.jpg";
+
+    function updateView() {
+        // Logika Ganti Background
+        if (currentIndex >= 1) { 
+            // Slide 2 ke atas (index 1 ke atas) menggunakan foto sendiri
+            document.body.style.backgroundImage = `linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)), url('${myPhotoUrl}')`;
+            document.body.classList.add('with-photo');
+        } else {
+            // Slide 1 tetap gradien estetik
+            document.body.style.backgroundImage = "linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%)";
+            document.body.classList.remove('with-photo');
+        }
+
+        // --- Sisanya tetap sama seperti fungsi asli Anda ---
+        for (let i = 0; i < totalSections; i++) {
+            document.getElementById(`sec-${i}`).classList.remove('active-section');
+            document.getElementsByClassName('nav-btn')[i].classList.remove('active-nav');
+        }
+        document.getElementById(`sec-${currentIndex}`).classList.add('active-section');
+        document.getElementsByClassName('nav-btn')[currentIndex].classList.add('active-nav');
+        document.getElementById(`sec-${currentIndex}`).scrollTop = 0;
+
+        let skillBars = document.querySelectorAll('.skill-level');
+        if (currentIndex === 3) {
+            setTimeout(() => {
+                skillBars.forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 500);
+        } else {
+            skillBars.forEach(bar => {
+                bar.style.width = '0';
+            });
+        }
+    }
+
+    function nextSection() { if (currentIndex < totalSections - 1) { currentIndex++; updateView(); } }
+    function prevSection() { if (currentIndex > 0) { currentIndex--; updateView(); } }
+    function goToSection(index) { currentIndex = index; updateView(); }
+</script>
+</body>
+</html>
